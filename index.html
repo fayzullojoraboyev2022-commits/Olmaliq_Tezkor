@@ -1,84 +1,35 @@
-
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Olmaliq Tezkor</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
-header{background:#e52b2b;color:white;padding:20px}
-header h2{margin:0}
-header p{margin:6px 0 0}
-main{padding:18px;max-width:700px;margin:auto}
-input{width:100%;padding:14px;border:0;border-radius:12px;font-size:16px}
-h3{margin-top:25px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cat{background:white;border:0;border-radius:12px;padding:16px 5px;font-size:14px}
-.stores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.store{background:white;padding:18px 10px;border-radius:14px;text-align:center}
-.store button{background:#e52b2b;color:white;border:0;padding:10px;border-radius:8px}
-#items{display:grid;gap:10px}
-.item{background:white;padding:15px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
-#cart{background:white;padding:15px;margin-top:20px;border-radius:12px}
-button{cursor:pointer}
-</style>
-</head>
-<body>
-<header>
-<h2>🔴 OLMALIQ TEZKOR</h2>
-<p>Buyurtmangiz tez va qulay!</p>
-</header>
-<main>
-<input id="search" placeholder="Mahsulot qidirish..." oninput="render()">
-<h3>Kategoriyalar</h3>
-<div class="categories">
-<button class="cat" onclick="filter('Restoran')">🍔 Restoran</button>
-<button class="cat" onclick="filter('Do‘kon')">🛒 Do‘kon</button>
-<button class="cat" onclick="filter('Dorixona')">💊 Dorixona</button>
-</div>
-<h3>Do‘konlar</h3>
-<div class="stores" id="stores"></div>
-<h3 id="heading" hidden>Mahsulotlar</h3>
-<div id="items"></div>
-<div id="cart">
-<h3>🛒 Savat: <span id="count">0</span></h3>
-<p id="total">Jami: 0 so‘m</p>
-<button onclick="checkout()">Buyurtma berish</button>
-</div>
-</main>
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olmaliq Tezkor</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f8;color:#222;font-family:Arial,sans-serif}.head{background:#d9272e;color:white;padding:18px}.brand{font-weight:900;font-size:21px}.tag{font-size:12px;margin-top:4px}.wrap{max-width:950px;margin:auto;padding:16px 14px 100px}.hero{background:linear-gradient(120deg,#b91f26,#ed454a);color:white;border-radius:20px;padding:22px;display:flex;justify-content:space-between;align-items:center}.hero h1{font-size:25px;margin:0 0 8px}.hero p{font-size:13px;margin:0}.hero span{font-size:55px}.search{width:100%;padding:15px;border:1px solid #eee;border-radius:13px;margin:15px 0;font-size:15px}.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cat{background:white;border:1px solid #eee;border-radius:13px;padding:12px 4px;font-weight:bold;font-size:12px}.cat.active{border-color:#d9272e;color:#d9272e;background:#fff4f4}.cat span{display:block;font-size:23px;margin-bottom:5px}h2{font-size:18px;margin:22px 0 12px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.card{background:white;border:1px solid #eee;border-radius:15px;overflow:hidden}.pic{height:105px;background:linear-gradient(135deg,#ffe5e2,#fff3e9);display:grid;place-items:center;font-size:45px}.body{padding:12px}.body b{font-size:14px}.muted{font-size:11px;color:#777;margin:6px 0}.btn{background:#d9272e;color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:bold}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.products{display:grid;gap:9px}.product{background:white;border:1px solid #eee;border-radius:12px;padding:13px;display:flex;justify-content:space-between;align-items:center}.product small{display:block;color:#777;margin-top:5px}.cart{position:fixed;bottom:10px;left:10px;right:10px;max-width:920px;margin:auto;background:#222;color:white;border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center}.cart button{background:white;color:#222;border:0;border-radius:9px;padding:11px;font-weight:bold}.panel{background:white;border-radius:15px;padding:15px;margin-top:14px}.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0 12px}.modal{display:none;position:fixed;inset:0;background:#0007;z-index:5;align-items:end;justify-content:center;padding:10px}.modal.show{display:flex}.box{background:white;border-radius:18px;padding:18px;width:100%;max-width:500px;max-height:85vh;overflow:auto}.wide{width:100%;padding:13px}.back{background:#fff0f0;color:#d9272e;border:0;padding:9px;border-radius:8px;margin-bottom:10px}footer{text-align:center;color:#888;font-size:11px;padding:22px}@media(min-width:650px){.cards{grid-template-columns:repeat(3,1fr)}.pic{height:130px}.modal{align-items:center}}
+</style></head><body>
+<header class="head"><div class="brand">🔴 OLMALIQ TEZKOR</div><div class="tag">Tez. Oson. Yaqin.</div></header>
+<main class="wrap"><section class="hero"><div><h1>Yaxshi kayfiyat<br>bir buyurtma uzoqlikda!</h1><p>Taomlar va kerakli mahsulotlar — bir joyda.</p></div><span>🛵</span></section>
+<input class="search" id="q" placeholder="Taom, mahsulot yoki do‘kon qidiring..." oninput="render()">
+<h2>Kategoriyalar</h2><div class="cats"><button class="cat active" data-c="Barchasi" onclick="filter('Barchasi')"><span>✨</span>Barchasi</button><button class="cat" data-c="Restoran" onclick="filter('Restoran')"><span>🍔</span>Restoran</button><button class="cat" data-c="Do‘kon" onclick="filter('Do‘kon')"><span>🛒</span>Do‘kon</button><button class="cat" data-c="Dorixona" onclick="filter('Dorixona')"><span>💊</span>Dorixona</button></div>
+<section id="shopSec"><h2>Ommabop joylar <small class="muted">Olmaliq • Namuna</small></h2><div class="cards" id="shops"></div></section>
+<section id="prodSec" hidden class="panel"><button class="back" onclick="back()">← Do‘konlarga qaytish</button><h2 id="shopName"></h2><div class="products" id="products"></div></section>
+<footer>Olmaliq Tezkor — sinov versiyasi. Do‘konlar va mahsulotlar namuna. Hozircha real buyurtma qabul qilinmaydi.</footer></main>
+<div class="cart"><div><b id="count">Savat · 0 ta</b><small id="total" style="display:block;color:#ccc;margin-top:4px">Jami: 0 so‘m</small></div><button onclick="showCart()">Savatni ko‘rish →</button></div>
+<div class="modal" id="cartModal" onclick="outside(event,'cartModal')"><div class="box"><div class="row"><h2>Savatingiz</h2><button onclick="closeM('cartModal')">✕</button></div><div id="cartItems"></div><p id="sum"></p><button class="btn wide" onclick="checkout()">Buyurtmani rasmiylashtirish</button></div></div>
+<div class="modal" id="orderModal" onclick="outside(event,'orderModal')"><div class="box"><div class="row"><h2>Buyurtma ma’lumotlari</h2><button onclick="closeM('orderModal')">✕</button></div><label>Ismingiz</label><input class="field" id="name" placeholder="Ismingiz"><label>Telefon</label><input class="field" id="phone" placeholder="+998..." type="tel"><label>Manzil</label><textarea class="field" id="addr" placeholder="Ko‘cha, uy, mo‘ljal"></textarea><button class="btn wide" onclick="send()">Tasdiqlash</button></div></div>
 <script>
-const shops=[
-{name:"Fast Food",cat:"Restoran",products:[["Lavash",24000],["Burger",28000]]},
-{name:"Osh markazi",cat:"Restoran",products:[["Osh",30000],["Sho‘rva",26000]]},
-{name:"Oziq-ovqat",cat:"Do‘kon",products:[["Non",4000],["Sut",12000]]},
-{name:"Dorixona",cat:"Dorixona",products:[["Niqob",2000],["Paxta",6000]]}
-];
-let selected=null,cart=[];
-function filter(c){document.getElementById("search").value="";render(c)}
-function render(cat=""){
-let q=document.getElementById("search").value.toLowerCase();
-let list=shops.filter(s=>(!cat||s.cat===cat)&&s.name.toLowerCase().includes(q));
-document.getElementById("stores").innerHTML=list.map(s=>`<div class="store"><h3>${s.name}</h3><p>${s.cat}</p><button onclick="openShop('${s.name}')">Ochish</button></div>`).join("");
-}
-function openShop(name){
-selected=shops.find(s=>s.name===name);
-document.getElementById("heading").hidden=false;
-document.getElementById("heading").textContent=selected.name;
-document.getElementById("items").innerHTML=selected.products.map((p,i)=>`<div class="item"><span>${p[0]}<br>${p[1].toLocaleString()} so‘m</span><button onclick="add(${i})">Qo‘shish</button></div>`).join("");
-}
-function add(i){cart.push(selected.products[i]);update()}
-function update(){
-document.getElementById("count").textContent=cart.length;
-let total=cart.reduce((a,p)=>a+p[1],0);
-document.getElementById("total").textContent="Jami: "+total.toLocaleString()+" so‘m";
-}
-function checkout(){
-if(!cart.length){alert("Savat bo‘sh!");return}
-alert("Bu sinov versiyasi. Buyurtmangiz: "+cart.length+" ta mahsulot.");
-}
-render();
-</script>
-</body>
-</html>
+const data=[
+{name:"Mazali Fast Food",cat:"Restoran",emoji:"🍔",desc:"Lavash, burger va fast-fud",items:[["Lavash",24000],["Burger",28000],["Kartoshka fri",14000],["Coca-Cola",9000]]},
+{name:"Milliy Taomlar",cat:"Restoran",emoji:"🍛",desc:"O‘zbek milliy taomlari",items:[["Osh",30000],["Sho‘rva",26000],["Mastava",24000]]},
+{name:"Baraka Market",cat:"Do‘kon",emoji:"🛒",desc:"Kundalik oziq-ovqatlar",items:[["Sut 1 litr",12000],["Non",4000],["Tuxum 10 dona",18000]]},
+{name:"Meva Sabzavot",cat:"Do‘kon",emoji:"🍎",desc:"Meva va sabzavotlar",items:[["Olma 1 kg",15000],["Banan 1 kg",22000]]},
+{name:"Sog‘lom Hayot",cat:"Dorixona",emoji:"💊",desc:"Dorixona mahsulotlari namunasi",items:[["Tibbiy niqob",2000],["Antiseptik",12000]]}];
+let cat="Barchasi",selected=null,cart={};const money=n=>n.toLocaleString("uz-UZ")+" so‘m";
+function filter(c){cat=c;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.c===c));render()}
+function render(){let q=document.getElementById("q").value.toLowerCase();let a=data.filter(s=>(cat==="Barchasi"||s.cat===cat)&&(s.name.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q)||s.items.some(p=>p[0].toLowerCase().includes(q))));document.getElementById("shops").innerHTML=a.map(s=>`<article class="card"><div class="pic">${s.emoji}</div><div class="body"><b>${s.name}</b><div class="muted">${s.desc}</div><div class="row"><small>${s.cat}</small><button class="btn" onclick="openShop('${s.name}')">Ko‘rish</button></div></div></article>`).join("")||"<p>Hech narsa topilmadi.</p>"}
+function openShop(n){selected=data.find(s=>s.name===n);document.getElementById("shopSec").hidden=true;document.getElementById("prodSec").hidden=false;document.getElementById("shopName").textContent=selected.name;document.getElementById("products").innerHTML=selected.items.map((p,i)=>`<div class="product"><div><b>${p[0]}</b><small>${money(p[1])}</small></div><button class="btn" onclick="add(${i})">+ Qo‘shish</button></div>`).join("");scrollTo(0,0)}
+function back(){document.getElementById("prodSec").hidden=true;document.getElementById("shopSec").hidden=false}
+function add(i){let p=selected.items[i],k=selected.name+"||"+p[0];cart[k]=(cart[k]||0)+1;update()}
+function update(){let c=Object.values(cart).reduce((a,b)=>a+b,0),t=0;for(let k in cart){let [s,n]=k.split("||"),p=data.find(x=>x.name===s).items.find(x=>x[0]===n);t+=p[1]*cart[k]}document.getElementById("count").textContent="Savat · "+c+" ta";document.getElementById("total").textContent="Jami: "+money(t)}
+function showCart(){if(!Object.keys(cart).length){alert("Savat bo‘sh. Avval mahsulot qo‘shing.");return}let out="",t=0;for(let k in cart){let [s,n]=k.split("||"),p=data.find(x=>x.name===s).items.find(x=>x[0]===n),c=cart[k];t+=p[1]*c;out+=`<div class="product"><div><b>${n}</b><small>${s} · ${money(p[1])}</small></div><div><button onclick="qty('${k}',-1)">−</button> ${c} <button onclick="qty('${k}',1)">+</button></div></div>`}document.getElementById("cartItems").innerHTML=out;document.getElementById("sum").textContent="Jami: "+money(t);openM("cartModal")}
+function qty(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];update();if(!Object.keys(cart).length)closeM("cartModal");else showCart()}
+function checkout(){closeM("cartModal");openM("orderModal")}
+function send(){const n=document.getElementById("name").value.trim();const p=document.getElementById("phone").value.trim();const a=document.getElementById("addr").value.trim();if(!n||!p||!a){alert("Ism, telefon va manzilni kiriting.");return}alert("Demo buyurtma ma’lumotlari qabul qilindi. Hozircha serverga yoki do‘konga yuborilmaydi.");cart={};update();closeM("orderModal")}
+function openM(id){document.getElementById(id).classList.add("show")}function closeM(id){document.getElementById(id).classList.remove("show")}function outside(e,id){if(e.target.id===id)closeM(id)}
+render();update();
+</script></body></html>
+
